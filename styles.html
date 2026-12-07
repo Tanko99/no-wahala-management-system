@@ -1,0 +1,320 @@
+
+<style>
+  :root {
+    --background: #0b1120;
+    --sidebar: #111a2e;
+    --panel: #151f33;
+    --border: #26334a;
+    --primary: #3b82f6;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+  }
+
+  .app-container {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: 255px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+  }
+
+  .brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-weight: bold;
+  }
+
+  .brand h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+
+  .brand span,
+  .sidebar-footer span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .menu-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 0 0 15px 10px;
+  }
+
+  .navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    border-radius: 9px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: #1e3a63;
+    color: white;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #1d4ed8;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+  }
+
+  .sidebar-footer strong,
+  .sidebar-footer span {
+    display: block;
+  }
+
+  .main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+  }
+
+  .topbar h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+  }
+
+  .topbar p,
+  .stat-card p,
+  .panel-header p,
+  .empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .topbar-right {
+    color: #4ade80;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+  }
+
+  .stat-card,
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+  }
+
+  .stat-card {
+    padding: 22px;
+  }
+
+  .stat-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .stat-icon {
+    background: #1e3a63;
+    color: #60a5fa;
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+
+  .stat-card h2 {
+    font-size: 25px;
+    margin: 20px 0 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+  }
+
+  .panel {
+    padding: 22px;
+    min-height: 310px;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .panel-header h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+  }
+
+  .secondary-button {
+    background: #1e3a63;
+    border: none;
+    border-radius: 7px;
+    color: #93c5fd;
+    padding: 9px 13px;
+    cursor: pointer;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 55px 10px;
+  }
+
+  .empty-icon {
+    color: #60a5fa;
+    font-size: 32px;
+    margin-bottom: 15px;
+  }
+
+  .empty-state h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+  }
+
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 35px;
+  }
+
+  @media (max-width: 1050px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .sidebar {
+      width: 75px;
+      padding: 20px 10px;
+    }
+
+    .brand {
+      justify-content: center;
+      margin-bottom: 35px;
+    }
+
+    .brand > div:last-child,
+    .menu-label,
+    .nav-link {
+      font-size: 0;
+    }
+
+    .nav-link {
+      justify-content: center;
+      padding: 14px 5px;
+    }
+
+    .nav-link span {
+      font-size: 18px;
+    }
+
+    .sidebar-footer {
+      justify-content: center;
+    }
+
+    .sidebar-footer > div:last-child {
+      display: none;
+    }
+
+    .main-content {
+      padding: 22px 13px;
+    }
+
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+      font-size: 22px;
+    }
+
+    .topbar-right {
+      font-size: 0;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
