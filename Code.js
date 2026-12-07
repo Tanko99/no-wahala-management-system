@@ -163,3 +163,23 @@ function initializeDatabase() {
 
   return result;
 }
+
+
+/**
+ * Serves the No Wahala web application.
+ */
+function doGet() {
+  return HtmlService
+    .createTemplateFromFile("Index")
+    .evaluate()
+    .setTitle("No Wahala Management System")
+    .addMetaTag("viewport", "width=device-width, initial-scale=1");
+}
+
+/**
+ * Loads CSS and JavaScript partial files.
+ */
+function include(filename) {
+  return HtmlService.createHtmlOutputFromFile(filename).getContent();
+}
+
