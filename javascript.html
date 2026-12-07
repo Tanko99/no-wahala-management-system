@@ -1,0 +1,13 @@
+
+<script>
+  // Display the current year.
+  document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+  // Format amounts using the Cameroon currency.
+  function formatCurrency(amount) {
+    return new Intl.NumberFormat("fr-FR", {
+      maximumFractionDigits: 0
+    }).format(amount) + " XAF";
+  }
+</script>
