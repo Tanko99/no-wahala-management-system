@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <?!= include('Styles'); ?>
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">N</div>
+        <div>
+          <h2>NO WAHALA</h2>
+          <span>Management System</span>
+        </div>
+      </div>
+
+      <div class="menu-label">MAIN MENU</div>
+
+      <nav class="navigation">
+        <a href="#" class="nav-link active">
+          <span>▦</span> Dashboard
+        </a>
+
+        <a href="#" class="nav-link">
+          <span>🛒</span> Sales
+        </a>
+
+        <a href="#" class="nav-link">
+          <span>▣</span> Inventory
+        </a>
+
+        <a href="#" class="nav-link">
+          <span>◈</span> Expenses
+        </a>
+
+        <a href="#" class="nav-link">
+          <span>▤</span> Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">N</div>
+        <div>
+          <strong>No Wahala</strong>
+          <span>Business Account</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome to your business overview.</p>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-indicator"></span>
+          <span>System Online</span>
+        </div>
+      </header>
+
+      <!-- Summary Cards -->
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-heading">
+            <span>Today's Sales</span>
+            <span class="stat-icon">₣</span>
+          </div>
+          <h2 id="todaySales">0 XAF</h2>
+          <p>Total recorded sales today</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-heading">
+            <span>Total Products</span>
+            <span class="stat-icon">▣</span>
+          </div>
+          <h2 id="totalProducts">0</h2>
+          <p>Products in inventory</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-heading">
+            <span>Today's Expenses</span>
+            <span class="stat-icon">↗</span>
+          </div>
+          <h2 id="todayExpenses">0 XAF</h2>
+          <p>Expenses recorded today</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-heading">
+            <span>Low Stock</span>
+            <span class="stat-icon">!</span>
+          </div>
+          <h2 id="lowStock">0</h2>
+          <p>Products requiring attention</p>
+        </div>
+
+      </section>
+
+      <!-- Dashboard Content -->
+      <section class="content-grid">
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Recent Sales</h3>
+              <p>Your latest transactions</p>
+            </div>
+            <button class="secondary-button">View All</button>
+          </div>
+
+          <div class="empty-state">
+            <div class="empty-icon">▤</div>
+            <h3>No sales recorded yet</h3>
+            <p>Your recent transactions will appear here.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Inventory Overview</h3>
+              <p>Stock monitoring</p>
+            </div>
+          </div>
+
+          <div class="empty-state">
+            <div class="empty-icon">▣</div>
+            <h3>Inventory is empty</h3>
+            <p>Registered products will appear here.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        No Wahala Management System · <span id="currentYear"></span>
+      </footer>
+
+    </main>
+  </div>
+
+  <?!= include('JavaScript'); ?>
+
+</body>
+</html>
